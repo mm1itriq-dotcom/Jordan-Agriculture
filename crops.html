@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Jordan Agriculture || Crops</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family:'Poppins',sans-serif;
+      color:#222;
+      background:#f9f9f9;
+      overflow:hidden; 
+      height:110vh;
+      display:flex;
+      flex-direction:column;
+      background: linear-gradient(135deg, #d9fdd3 25%, #bdf5b3 50%, #d9fdd3 75%);
+  background-size: 200% 200%;
+  animation: waveBackground 6s ease-in-out infinite;
+    }
+
+@keyframes waveBackground {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+    body.dark-mode {
+      color: #e0e0e0;
+      background: #1a1a1a;
+      background: linear-gradient(135deg, #2d4a2d 25%, #1e3a1e 50%, #2d4a2d 75%);
+      background-size: 200% 200%;
+      animation: waveBackground 6s ease-in-out infinite;
+    }
+
+    nav {
+      flex:0 0 60px;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:0 40px;
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+    nav a { color:#000000; text-decoration:none; margin-left:20px; font-weight:500; transition:color 0.3s; }
+    nav a:hover { color:#4CAF50; }
+    .logo { color:#000000; font-weight:700; font-size:1.1rem; }
+
+    body.dark-mode nav a { color: #e0e0e0; }
+    body.dark-mode .logo { color: #e0e0e0; }
+
+    .dark-toggle {
+      background: none;
+      border: 2px solid #000000;
+      border-radius: 20px;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: #000000;
+      font-size: 0.9rem;
+      margin-left: 15px;
+      transition: all 0.3s ease;
+    }
+    .dark-toggle:hover {
+      background: #4CAF50;
+      border-color: #4CAF50;
+      color: white;
+    }
+    body.dark-mode .dark-toggle {
+      border-color: #e0e0e0;
+      color: #e0e0e0;
+    }
+
+    main {
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      overflow:hidden;
+    }
+
+    .page-header {
+      text-align:center;
+      margin-bottom:15px;
+    }
+    .page-header h1 {
+      font-size:2.2rem;
+      color:#4CAF50;
+    }
+    .page-header p {
+      font-size:0.95rem;
+      color:#666;
+      max-width:500px;
+      margin:10px auto 0;
+    }
+
+    body.dark-mode .page-header p {
+      color: #b0b0b0;
+    }
+
+    .category-buttons {
+      display:flex;
+      justify-content:center;
+      gap:15px;
+      margin:20px 0;
+    }
+    .category-btn {
+      padding:10px 25px;
+      border:none;
+      border-radius:25px;
+      font-size:0.95rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.3s;
+      background:#e0e0e0;
+      color:#666;
+    }
+    .category-btn.active {
+      background:#4CAF50;
+      color:#fff;
+      transform:translateY(-2px);
+      box-shadow:0 4px 10px rgba(76,175,80,0.3);
+    }
+
+    body.dark-mode .category-btn {
+      background: #404040;
+      color: #b0b0b0;
+    }
+
+    .card-carousel {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin:10px auto;
+      max-width:850px;
+      flex:1;
+      opacity:0;
+      transform:translateY(20px);
+      transition:all 0.4s ease;
+    }
+    .card-carousel.show {
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .arrow {
+      background:#4CAF50;
+      color:#fff;
+      border:none;
+      width:40px;
+      height:40px;
+      border-radius:50%;
+      font-size:1.2rem;
+      cursor:pointer;
+      transition:all 0.3s;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin:0 20px;
+    }
+    .arrow:hover { background:#388e3c; transform:scale(1.1); }
+
+    .crop-card {
+      background:#fff;
+      border-radius:12px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.15);
+      width:340px;
+      height:420px;
+      overflow:hidden;
+      transition:transform 0.3s ease;
+      position:relative;
+      display:flex;
+      flex-direction:column;
+    }
+    .crop-card:hover { transform:translateY(-5px); }
+
+    body.dark-mode .crop-card {
+      background: #2a2a2a;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+    }
+
+    .crop-card img {
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+    .crop-info {
+      padding:15px;
+      font-size:0.9rem;
+      overflow:auto;
+    }
+    .crop-info h3 {
+      color:#4CAF50;
+      font-size:1.2rem;
+      margin-bottom:10px;
+    }
+    .crop-info p { color:#666; margin-bottom:6px; }
+    .highlight { color:#4CAF50; font-weight:600; }
+
+    body.dark-mode .crop-info p {
+      color: #b0b0b0;
+    }
+
+    .card-counter {
+      text-align:center;
+      margin-top:5px;
+      color:#666;
+      font-weight:500;
+    }
+
+    body.dark-mode .card-counter {
+      color: #b0b0b0;
+    }
+
+    footer {
+      flex:0 0 40px;
+      background:#222;
+      color:#aaa;
+      text-align:center;
+      line-height:40px;
+      font-size:0.8rem;
+    }
+
+    body.dark-mode footer {
+      background: #0f0f0f;
+      color: #666;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding:0 15px; }
+      nav a { margin-left:10px; font-size:0.8rem; }
+      .page-header h1 { font-size:1.6rem; }
+      .crop-card { width:260px; height:360px; }
+      .arrow { width:35px; height:35px; margin:0 10px; }
+      .dark-toggle { 
+        padding: 4px 8px; 
+        font-size: 0.8rem;
+        margin-left: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Jordan Agriculture</div>
+    <div style="display: flex; align-items: center; gap: 15px;">
+      <button class="dark-toggle" id="darkToggle">🌙 Dark</button>
+      <a href="index.html" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+  <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
+</svg></a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <h1>Crops in Jordan</h1>
+      <p>Explore Jordan's common and rare agricultural crops.</p>
+    </div>
+
+    <div class="category-buttons">
+      <button class="category-btn active" data-category="available">Available</button>
+      <button class="category-btn" data-category="rare">Rare</button>
+    </div>
+
+    <div class="card-carousel show" id="cardCarousel">
+      <button class="arrow" id="prevArrow">‹</button>
+      <div class="crop-card" id="cropCard"></div>
+      <button class="arrow" id="nextArrow">›</button>
+    </div>
+
+    <div class="card-counter" id="cardCounter"></div>
+  </main>
+
+  <footer>
+    &copy; 2025 Crops in Jordan | Sustainable Agriculture Research
+  </footer>
+
+  <script>
+    const cropsData = {
+      available: [
+        {name:"Wheat", image:"./images/Wheat.jpg",
+         season:"Winter crop", production:"~28,000 tons annually",
+         description:"Jordan's primary cereal grain.", uses:"Bread, flour, livestock feed"},
+        {name:"Tomatoes", image:"./images/tomato.jpg",
+         season:"Year-round", production:"High volume export crop",
+         description:"A successful agricultural export.", uses:"Fresh, processing, export"},
+        {name:"Olives", image:"./images/Olives.jpg",
+         season:"Oct–Dec", production:"Significant traditional crop",
+         description:"Deeply rooted in Jordanian culture.", uses:"Olive oil, table olives"}
+      ],
+      rare: [
+        {name:"Rasepberries", image:"./images/Rasepberries.jpg",
+         season:"Spring", production:"Small scale, greenhouse farming",
+         description:"Sweet red soft berry.", uses:"Fresh, jam, desserts, drinks"},
+        {name:"Cherimoya", image:"./images/cherimoya.jpg",
+         season:"winter", production:"Limited, small local farms",
+         description:"Creamy sweet tropical fruit.", uses:"Fresh, smoothies, desserts, juice"},
+        {name:"Miracle", image:"./images/miracle.jpg",
+         season:"Warm", production:"Rare, small scale farming",
+         description:"Red berry alters taste.", uses:"Fresh, medicine, flavor enhancer"}
+      ]
+    };
+
+    let currentCategory='available', currentCardIndex=0;
+    const categoryButtons=document.querySelectorAll('.category-btn');
+    const prevArrow=document.getElementById('prevArrow');
+    const nextArrow=document.getElementById('nextArrow');
+    const cropCard=document.getElementById('cropCard');
+    const cardCounter=document.getElementById('cardCounter');
+    const cardCarousel=document.getElementById('cardCarousel');
+
+    const darkToggle = document.getElementById('darkToggle');
+    
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+      darkToggle.innerHTML = '☀️ Light';
+    }
+
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      
+      if (document.body.classList.contains('dark-mode')) {
+        darkToggle.innerHTML = '☀️ Light';
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        darkToggle.innerHTML = '🌙 Dark';
+        localStorage.setItem('darkMode', 'disabled');
+      }
+    });
+
+    function updateCard(){
+      const crop=cropsData[currentCategory][currentCardIndex];
+      cropCard.innerHTML=`
+        <img src="${crop.image}" alt="${crop.name}" onerror="this.src='https://via.placeholder.com/400x250/4CAF50/fff?text=${crop.name}'">
+        <div class="crop-info">
+          <h3>${crop.name}</h3>
+          <p><span class="highlight">Season:</span> ${crop.season}</p>
+          <p><span class="highlight">Production:</span> ${crop.production}</p>
+          <p><span class="highlight">Description:</span> ${crop.description}</p>
+          <p><span class="highlight">Uses:</span> ${crop.uses}</p>
+        </div>`;
+    }
+    function updateCounter(){
+      const total=cropsData[currentCategory].length;
+      cardCounter.textContent=`${currentCardIndex+1} / ${total}`;
+    }
+    function init(){ updateCard(); updateCounter(); }
+    categoryButtons.forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        categoryButtons.forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory=btn.dataset.category;
+        currentCardIndex=0;
+        cardCarousel.classList.remove('show');
+        setTimeout(()=>{ updateCard(); updateCounter(); cardCarousel.classList.add('show'); },200);
+      });
+    });
+    prevArrow.addEventListener('click',()=>{
+      const total=cropsData[currentCategory].length;
+      currentCardIndex=currentCardIndex===0?total-1:currentCardIndex-1;
+      cardCarousel.classList.remove('show');
+      setTimeout(()=>{ updateCard(); updateCounter(); cardCarousel.classList.add('show'); },150);
+    });
+    nextArrow.addEventListener('click',()=>{
+      const total=cropsData[currentCategory].length;
+      currentCardIndex=currentCardIndex===total-1?0:currentCardIndex+1;
+      cardCarousel.classList.remove('show');
+      setTimeout(()=>{ updateCard(); updateCounter(); cardCarousel.classList.add('show'); },150);
+    });
+    document.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft') prevArrow.click();
+      if(e.key==='ArrowRight') nextArrow.click();
+    });
+    init();
+  </script>
+</body>
+</html>

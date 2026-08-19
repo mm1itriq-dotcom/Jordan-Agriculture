@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Jordan Agriculture || Plants </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      color: #333;
+      background: linear-gradient(135deg, #d9fdd3 25%, #bdf5b3 50%, #d9fdd3 75%);
+      background-size: 200% 200%;
+      animation: waveBackground 6s ease-in-out infinite;
+    }
+
+    body.dark-mode {
+      color: #e0e0e0;
+      background: linear-gradient(135deg, #2d4a2d 25%, #1e3a1e 50%, #2d4a2d 75%);
+      background-size: 200% 200%;
+      animation: waveBackground 6s ease-in-out infinite;
+    }
+
+    @keyframes waveBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0 20px;
+      color: #2e7d32;
+    }
+
+    body.dark-mode h1 {
+      color: #66BB6A;
+    }
+
+    .buttons {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .buttons button {
+      padding: 12px 28px;
+      margin: 0 15px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: #ccc; 
+      color: #fff;
+      transition: background 0.3s ease;
+    }
+    .buttons button.active {
+      background: #4CAF50; 
+    }
+    .buttons button:hover:not(.active) {
+      background: #999; 
+    }
+
+    body.dark-mode .buttons button {
+      background: #555;
+      color: #e0e0e0;
+    }
+    body.dark-mode .buttons button:hover:not(.active) {
+      background: #666;
+    }
+
+    .section {
+      display: none;
+      max-width: 1000px;
+      margin: auto;
+    }
+    .section.active {
+      display: block;
+    }
+
+    .plant {
+      display: flex;
+      align-items: center;
+      margin: 40px 0;
+      gap: 20px;
+    }
+    .plant img {
+      width: 280px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    body.dark-mode .plant img {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .plant .info {
+      flex: 1;
+    }
+    .plant h3 {
+      color: #388e3c;
+      margin-bottom: 10px;
+    }
+
+    body.dark-mode .plant h3 {
+      color: #66BB6A;
+    }
+
+    .plant p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode .plant p {
+      color: #b0b0b0;
+    }
+
+    .plant:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    nav {
+      flex:0 0 60px;
+      display:flex; justify-content:space-between; align-items:center;
+      padding:0 40px;
+      backdrop-filter:blur(10px);
+      z-index:1000;
+    }
+    nav a { color:#000000; text-decoration:none; font-weight:500; transition:color 0.3s; }
+    nav a:hover { color:#4CAF50; }
+    .logo { color:#000000; font-weight:700; font-size:1.1rem; }
+
+    body.dark-mode nav a { color: #e0e0e0; }
+    body.dark-mode .logo { color: #e0e0e0; }
+
+    .dark-toggle {
+      background: none;
+      border: 2px solid #000000;
+      border-radius: 20px;
+      padding: 6px 12px;
+      cursor: pointer;
+      color: #000000;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      margin-right: 8px;
+    }
+    .dark-toggle:hover {
+      background: #4CAF50;
+      border-color: #4CAF50;
+      color: white;
+    }
+    body.dark-mode .dark-toggle {
+      border-color: #e0e0e0;
+      color: #e0e0e0;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding:0 15px; }
+      nav a { margin-left:10px; font-size:0.8rem; }
+      .page-header h1 { font-size:1.6rem; }
+      .crop-card { width:260px; height:360px; }
+      .arrow { width:35px; height:35px; margin:0 10px; }
+      .dark-toggle { 
+        padding: 4px 8px; 
+        font-size: 0.8rem;
+        margin-right: 6px;
+      }
+      .plant {
+        flex-direction: column;
+        text-align: center;
+      }
+      .plant:nth-child(even) {
+        flex-direction: column;
+      }
+      .plant img {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+   <nav>
+    <div class="logo">Jordan Agriculture</div>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <button class="dark-toggle" id="darkToggle">🌙 Dark</button>
+      <a href="index.html" ><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" class="bi bi-house" viewBox="0 0 16 16">
+  <path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/>
+</svg></a>
+    </div>
+  </nav>
+  <h1>Plants in Jordan</h1>
+
+  <div class="buttons">
+    <button id="btn-available" class="active" onclick="showSection('available', this)">Available</button>
+    <button id="btn-rare" onclick="showSection('rare', this)">Rare</button>
+  </div>
+
+  <div id="available" class="section active">
+    <div class="plant">
+      <img src="./images/daffodil.jpg" alt="Daffodil">
+      <div class="info">
+        <h3>Daffodil</h3>
+        <p>Daffodils are beautiful flowering plants known for their bright yellow blossoms. They symbolize rebirth and are grown in Jordan for ornamental purposes.</p>
+      </div>
+    </div>
+    <div class="plant">
+      <img src="./images/jasimne.jpg" alt="Jasmine">
+      <div class="info">
+        <h3>Jasmine</h3>
+        <p>Jasmine is widely loved for its fragrance and is often found in Jordanian gardens. It is also used in perfumes and teas.</p>
+      </div>
+    </div>
+    <div class="plant">
+      <img src="./images/coleus.jpg" alt="Coleus">
+      <div class="info">
+        <h3>Coleus</h3>
+        <p>Coleus, also known as painted nettle, is a colorful ornamental plant that thrives in Jordan's climate and is popular in home gardens.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="rare" class="section">
+    <div class="plant">
+      <img src="./images/black-iris.jpg" alt="Black Iris">
+      <div class="info">
+        <h3>Black Iris</h3>
+        <p>The Black Iris is Jordan's national flower and a rare species that grows in limited areas. It represents resilience and beauty.</p>
+      </div>
+    </div>
+    <div class="plant">
+      <img src="./images/milk-thiste.jpg" alt="Milk Thistle">
+      <div class="info">
+        <h3>Milk Thistle</h3>
+        <p>A rare medicinal plant in Jordan, used traditionally for liver treatments and other herbal remedies.</p>
+      </div>
+    </div>
+    <div class="plant">
+      <img src="./images/ziziphus.jpg" alt="Desert Ziziphus">
+      <div class="info">
+        <h3>Desert Ziziphus</h3>
+        <p>Found in desert areas, this rare plant provides fruits and shade, with cultural and medicinal importance in Jordan.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const darkToggle = document.getElementById('darkToggle');
+    
+    if (localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark-mode');
+      darkToggle.innerHTML = '☀️ Light';
+    }
+
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      
+      if (document.body.classList.contains('dark-mode')) {
+        darkToggle.innerHTML = '☀️ Light';
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        darkToggle.innerHTML = '🌙 Dark';
+        localStorage.setItem('darkMode', 'disabled');
+      }
+    });
+
+    function showSection(sectionId, btn) {
+      document.querySelectorAll('.section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+      document.getElementById(sectionId).classList.add('active');
+
+      document.querySelectorAll('.buttons button').forEach(button => {
+        button.classList.remove('active');
+      });
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

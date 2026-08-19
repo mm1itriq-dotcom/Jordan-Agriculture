@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agriculture Statistics || Statistic</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary:#4CAF50;
+      --secondary:#2c3e50;
+      --light:#f7f9f7;
+      --dark:#222;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:'Poppins',sans-serif;
+      background:var(--light);
+      color:var(--dark);
+      line-height:1.6;
+      background: linear-gradient(135deg, #d9fdd3 25%, #bdf5b3 50%, #d9fdd3 75%);
+      background-size: 200% 200%;
+      animation: waveBackground 6s ease-in-out infinite;
+      transition: background 0.3s, color 0.3s;
+    }
+    @keyframes waveBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    nav {
+      background:var(--secondary);
+      padding:15px 40px;
+      color:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      transition: background 0.3s, color 0.3s;
+    }
+    nav .logo {
+      font-weight:700;
+      font-size:1.2rem;
+      letter-spacing:1px;
+    }
+    nav a, nav button {
+      color:#fff;
+      text-decoration:none;
+      margin-left:20px;
+      transition:color 0.3s ease;
+      background:none;
+      border:none;
+      font-size:1rem;
+      cursor:pointer;
+      font-family:'Poppins',sans-serif;
+    }
+    nav a:hover, nav button:hover { color:var(--primary); }
+    header {
+      padding:70px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,var(--primary),#66bb6a);
+      color:#fff;
+      transition: background 0.3s;
+    }
+    header h1 { font-size:3rem; font-weight:800; margin-bottom:10px; }
+    header p { font-size:1.2rem; opacity:0.9; }
+
+    section { padding:60px 8%; }
+    h2 {
+      font-size:2rem;
+      color:var(--secondary);
+      margin-bottom:40px;
+      text-align:center;
+      font-weight:700;
+      transition: color 0.3s;
+    }
+
+    .charts { display:flex; flex-direction:column; gap:40px; }
+    .chart-large-container { display:flex; justify-content:center; }
+    .chart-large {
+      background:#fff;
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+      height:420px;
+      max-width:650px;
+      width:100%;
+      transition:transform 0.3s ease,box-shadow 0.3s ease, background 0.3s, color 0.3s;
+    }
+    .chart-large:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.12); }
+
+    .chart-row {
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+    .chart-box {
+      background:#fff;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+      transition:transform 0.3s ease,box-shadow 0.3s ease, background 0.3s, color 0.3s;
+      height:360px;
+    }
+    .chart-box:hover { transform:translateY(-5px); box-shadow:0 10px 25px rgba(0,0,0,0.12); }
+
+    footer {
+      background:var(--dark);
+      color:#aaa;
+      text-align:center;
+      padding:20px;
+      margin-top:50px;
+      font-size:0.9rem;
+      transition: background 0.3s, color 0.3s;
+    }
+
+   
+    body.dark {
+      background: linear-gradient(135deg, #1a1a1a 25%, #111 50%, #1a1a1a 75%);
+      color:#f1f1f1;
+    }
+    body.dark nav {
+      background:#111;
+      color:#f1f1f1;
+    }
+    body.dark nav a, 
+    body.dark nav button {
+      color:#f1f1f1;
+    }
+    body.dark header {
+      background:linear-gradient(135deg,#333,#111);
+      color:#f1f1f1;
+    }
+    body.dark h2 {
+      color:#ddd;
+    }
+    body.dark .chart-large,
+    body.dark .chart-box {
+      background:#2c2c2c;
+      color:#f1f1f1;
+    }
+    body.dark footer {
+      background:#000;
+      color:#ccc;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Jordan Agriculture</div>
+    <div>
+      <a href="../index.html">Home</a>
+      <a href="#charts">Charts</a>
+      <button id="themeToggle">🌙 Dark</button>
+
+    </div>
+  </nav>
+
+  <header>
+    <h1>Agriculture Statistics</h1>
+  </header>
+
+  <section id="charts">
+    <h2>Visual Insights</h2>
+    <div class="charts">
+      <div class="chart-large-container">
+        <div class="chart-large"><canvas id="landChart"></canvas></div>
+      </div>
+      <div class="chart-row">
+        <div class="chart-box"><canvas id="cropChart"></canvas></div>
+        <div class="chart-box"><canvas id="trendChart"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Jordan Agriculture 
+  </footer>
+
+  <script>
+    let landChart, cropChart, trendChart;
+
+    async function loadData() {
+      const res = await fetch('data.json');
+      const data = await res.json();
+
+      // Chart 1: Land usage
+      landChart = new Chart(document.getElementById('landChart'), {
+        type: 'doughnut',
+        data: {
+          labels: data.land.labels,
+          datasets: [{
+            data: data.land.values,
+            backgroundColor: ['#4CAF50', '#cfd8dc'],
+            hoverOffset: 15
+          }]
+        },
+        options: {
+          plugins: {
+            legend: { position: 'bottom', labels: { font:{ size:14 }, color:'#222' } },
+            tooltip: { backgroundColor:'#2c3e50', titleColor:'#fff', bodyColor:'#fff' }
+          }
+        }
+      });
+
+      // Chart 2: Crops
+      cropChart = new Chart(document.getElementById('cropChart'), {
+        type: 'bar',
+        data: {
+          labels: data.crops.labels,
+          datasets: [{
+            label: 'Production (tons)',
+            data: data.crops.values,
+            backgroundColor: ['#4CAF50','#81c784','#388e3c','#66bb6a'],
+            borderRadius:6
+          }]
+        },
+        options: {
+          responsive:true,
+          plugins: { legend: { display:false } },
+          scales: {
+            x: { ticks:{ color:'#222' } },
+            y: { beginAtZero:true, ticks:{ color:'#222' } }
+          }
+        }
+      });
+
+      // Chart 3: Trends
+      trendChart = new Chart(document.getElementById('trendChart'), {
+        type: 'line',
+        data: {
+          labels: data.trends.years,
+          datasets: [{
+            label: 'Total Output (tons)',
+            data: data.trends.values,
+            borderColor: '#4CAF50',
+            backgroundColor: 'rgba(76,175,80,0.1)',
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor:'#388e3c',
+            pointRadius:5,
+            pointHoverRadius:7
+          }]
+        },
+        options: {
+          plugins: {
+            legend: { position:'bottom', labels:{ color:'#222' } },
+            tooltip: { backgroundColor:'#2c3e50', titleColor:'#fff', bodyColor:'#fff' }
+          },
+          scales: {
+            x: { ticks:{ color:'#222' } },
+            y: { ticks:{ color:'#222' } }
+          }
+        }
+      });
+    }
+
+    loadData();
+
+    document.getElementById("themeToggle").addEventListener("click", function() {
+      document.body.classList.toggle("dark");
+      this.textContent = document.body.classList.contains("dark") ? "☀️ Light" : "🌙 Dark";
+
+      const textColor = document.body.classList.contains("dark") ? "#f1f1f1" : "#222";
+
+      [landChart, cropChart, trendChart].forEach(chart => {
+        if (!chart) return;
+        if (chart.options.plugins.legend) {
+          chart.options.plugins.legend.labels.color = textColor;
+        }
+        if (chart.options.scales) {
+          if (chart.options.scales.x) chart.options.scales.x.ticks.color = textColor;
+          if (chart.options.scales.y) chart.options.scales.y.ticks.color = textColor;
+        }
+        chart.update();
+      });
+    });
+  </script>
+</body>
+</html>
